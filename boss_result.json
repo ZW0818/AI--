@@ -53,7 +53,209 @@
   },
   "candidate_list": {
     "cards": [],
-    "unread_cards": []
+    "unread_cards": [],
+    "visual_unread_badges": [
+      {
+        "bbox": [
+          166,
+          173,
+          181,
+          185
+        ],
+        "area": 113
+      },
+      {
+        "bbox": [
+          165,
+          248,
+          181,
+          264
+        ],
+        "area": 162
+      },
+      {
+        "bbox": [
+          164,
+          326,
+          181,
+          361
+        ],
+        "area": 225
+      },
+      {
+        "bbox": [
+          163,
+          404,
+          181,
+          440
+        ],
+        "area": 269
+      },
+      {
+        "bbox": [
+          166,
+          559,
+          181,
+          575
+        ],
+        "area": 142
+      },
+      {
+        "bbox": [
+          152,
+          637,
+          181,
+          664
+        ],
+        "area": 240
+      }
+    ],
+    "visual_unread_candidates": [
+      {
+        "visual_id": "visible_unread_01",
+        "bbox": [
+          124,
+          140,
+          512,
+          218
+        ],
+        "has_unread": true,
+        "unread_count": null,
+        "source": "visual_red_badge",
+        "confidence": 0.62,
+        "unread_badges": [
+          {
+            "bbox": [
+              166,
+              173,
+              181,
+              185
+            ],
+            "area": 113
+          }
+        ]
+      },
+      {
+        "visual_id": "visible_unread_02",
+        "bbox": [
+          124,
+          217,
+          512,
+          295
+        ],
+        "has_unread": true,
+        "unread_count": null,
+        "source": "visual_red_badge",
+        "confidence": 0.62,
+        "unread_badges": [
+          {
+            "bbox": [
+              165,
+              248,
+              181,
+              264
+            ],
+            "area": 162
+          }
+        ]
+      },
+      {
+        "visual_id": "visible_unread_03",
+        "bbox": [
+          124,
+          304,
+          512,
+          382
+        ],
+        "has_unread": true,
+        "unread_count": null,
+        "source": "visual_red_badge",
+        "confidence": 0.62,
+        "unread_badges": [
+          {
+            "bbox": [
+              164,
+              326,
+              181,
+              361
+            ],
+            "area": 225
+          }
+        ]
+      },
+      {
+        "visual_id": "visible_unread_04",
+        "bbox": [
+          124,
+          383,
+          512,
+          461
+        ],
+        "has_unread": true,
+        "unread_count": null,
+        "source": "visual_red_badge",
+        "confidence": 0.62,
+        "unread_badges": [
+          {
+            "bbox": [
+              163,
+              404,
+              181,
+              440
+            ],
+            "area": 269
+          }
+        ]
+      },
+      {
+        "visual_id": "visible_unread_05",
+        "bbox": [
+          124,
+          528,
+          512,
+          606
+        ],
+        "has_unread": true,
+        "unread_count": null,
+        "source": "visual_red_badge",
+        "confidence": 0.62,
+        "unread_badges": [
+          {
+            "bbox": [
+              166,
+              559,
+              181,
+              575
+            ],
+            "area": 142
+          }
+        ]
+      },
+      {
+        "visual_id": "visible_unread_06",
+        "bbox": [
+          124,
+          612,
+          512,
+          690
+        ],
+        "has_unread": true,
+        "unread_count": null,
+        "source": "visual_red_badge",
+        "confidence": 0.62,
+        "unread_badges": [
+          {
+            "bbox": [
+              152,
+              637,
+              181,
+              664
+            ],
+            "area": 240
+          }
+        ]
+      }
+    ]
   },
   "chat": {
     "messages": [],
@@ -102,36 +304,18 @@
           164,
           326,
           181,
-          351
-        ],
-        "area": 191
-      },
-      {
-        "bbox": [
-          165,
-          352,
-          174,
           361
         ],
-        "area": 34
+        "area": 225
       },
       {
         "bbox": [
           163,
           404,
           181,
-          432
-        ],
-        "area": 219
-      },
-      {
-        "bbox": [
-          165,
-          429,
-          176,
           440
         ],
-        "area": 50
+        "area": 269
       },
       {
         "bbox": [
@@ -159,6 +343,8 @@
     "nav_unread_count": null,
     "candidate_count": 0,
     "unread_candidate_count": 0,
+    "visible_candidate_unread_badge_count": 6,
+    "visible_candidate_unread_count": 6,
     "unread_candidate_previews": [],
     "latest_unread_chat_messages": []
   },
@@ -171,6 +357,11 @@
         "label": "消息",
         "count": null,
         "confidence": 0.72
+      },
+      {
+        "area": "candidate_list_visual",
+        "count": 6,
+        "confidence": 0.62
       }
     ]
   },
@@ -180,6 +371,12 @@
       "text": "左侧消息有未读，但当前可见候选人列表未发现未读卡片",
       "priority": "medium",
       "confidence": 0.72
+    },
+    {
+      "type": "visual_candidate_unread",
+      "text": "候选人列表发现 6 个疑似未读卡片，需要 OCR 归并姓名和内容",
+      "priority": "medium",
+      "confidence": 0.62
     }
   ],
   "quality": {
@@ -188,6 +385,7 @@
     "needs_manual_review": true,
     "warnings": [
       "未提供 OCR 词框，仅完成视觉红点和区域检测",
+      "候选人列表发现红色未读区域，但缺少 OCR，无法归并为候选人卡片",
       "未读来源可能不在当前可见候选人列表"
     ]
   }

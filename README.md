@@ -234,9 +234,31 @@ notepad boss_result.json
 ```json
 "candidate_list": {
   "cards": [],
-  "unread_cards": []
+  "unread_cards": [],
+  "visual_unread_badges": [],
+  "visual_unread_candidates": []
 }
 ```
+
+无 OCR 时，`cards` 可能为空，但程序仍会输出两个视觉字段：
+
+- `visual_unread_badges`: 候选人列表区域里检测到的红色未读点坐标。
+- `visual_unread_candidates`: 根据红点位置推断出的疑似未读候选人行。
+
+`visual_unread_candidates` 示例：
+
+```json
+{
+  "visual_id": "visible_unread_01",
+  "bbox": [124, 140, 512, 218],
+  "has_unread": true,
+  "unread_count": null,
+  "source": "visual_red_badge",
+  "confidence": 0.62
+}
+```
+
+这里的 `unread_count: null` 表示仅靠视觉发现未读红点，但没有 OCR 读出具体数字。
 
 有 OCR 时，`cards` 会包含：
 
@@ -279,11 +301,26 @@ notepad boss_result.json
   "has_unread": true,
   "nav_unread_count": null,
   "candidate_count": 0,
-  "unread_candidate_count": 0
+  "unread_candidate_count": 0,
+  "visible_candidate_unread_badge_count": 0,
+  "visible_candidate_unread_count": 0
 }
 ```
 
 这是最适合业务程序读取的汇总结果。
+
+如果没有 OCR，重点看：
+
+- `has_unread`
+- `visible_candidate_unread_count`
+- `candidate_list.visual_unread_candidates`
+
+如果有 OCR，重点看：
+
+- `candidate_count`
+- `unread_candidate_count`
+- `unread_candidate_previews`
+- `chat.unread_messages`
 
 ### 质量报告
 

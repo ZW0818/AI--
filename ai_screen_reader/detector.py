@@ -58,10 +58,12 @@ def detect_screen(image_path: str | Path, ocr_tokens: Iterable[OcrToken] | None 
     width, height = image.size
     tokens = list(ocr_tokens or [])
     regions = infer_regions(width, height)
-    badges = detect_red_badges(image)
+    badges = merge_badge_fragments(detect_red_badges(image))
 
     nav_unread_badges = [b for b in badges if in_region_point(b.cx, b.cy, regions["nav"])]
     list_badges = [b for b in badges if in_region_point(b.cx, b.cy, regions["candidate_list"])]
+    visible_list_badges = [b for b in badges if in_region_point(b.cx, b.cy, regions["candidate_cards"])]
+    visual_candidates = infer_visual_unread_candidates(visible_list_badges, regions["candidate_list"])
 
     cards = extract_candidate_cards(tokens, list_badges, regions["candidate_list"])
     messages = extract_chat_messages(tokens, regions["chat"])
@@ -84,6 +86,8 @@ def detect_screen(image_path: str | Path, ocr_tokens: Iterable[OcrToken] | None 
         "candidate_list": {
             "cards": cards,
             "unread_cards": [card for card in cards if (card.get("unread_count") or 0) > 0],
+            "visual_unread_badges": [badge.as_dict() for badge in visible_list_badges],
+            "visual_unread_candidates": visual_candidates,
         },
         "chat": {
             "messages": messages,
@@ -152,6 +156,58 @@ def connected_components(mask: np.ndarray) -> List[RedBadge]:
             if 8 <= box_width <= 72 and 8 <= box_height <= 36 and 30 <= area <= 1800:
                 badges.append(RedBadge((min_x, min_y, max_x + 1, max_y + 1), area))
     return sorted(badges, key=lambda badge: (badge.bbox[1], badge.bbox[0]))
+
+
+def merge_badge_fragments(badges: list[RedBadge]) -> list[RedBadge]:
+    merged: list[RedBadge] = []
+    for badge in sorted(badges, key=lambda item: (item.bbox[1], item.bbox[0])):
+        for index, existing in enumerate(merged):
+            if same_visual_badge(existing, badge):
+                merged[index] = union_badges(existing, badge)
+                break
+        else:
+            merged.append(badge)
+    return sorted(merged, key=lambda badge: (badge.bbox[1], badge.bbox[0]))
+
+
+def same_visual_badge(left: RedBadge, right: RedBadge) -> bool:
+    lx1, ly1, lx2, ly2 = left.bbox
+    rx1, ry1, rx2, ry2 = right.bbox
+    horizontal_overlap = min(lx2, rx2) - max(lx1, rx1)
+    vertical_gap = max(0, max(ly1, ry1) - min(ly2, ry2))
+    x_center_close = abs(left.cx - right.cx) <= 18
+    y_center_close = abs(left.cy - right.cy) <= 28
+    return horizontal_overlap > 0 and vertical_gap <= 6 and x_center_close and y_center_close
+
+
+def union_badges(left: RedBadge, right: RedBadge) -> RedBadge:
+    return RedBadge(
+        (
+            min(left.bbox[0], right.bbox[0]),
+            min(left.bbox[1], right.bbox[1]),
+            max(left.bbox[2], right.bbox[2]),
+            max(left.bbox[3], right.bbox[3]),
+        ),
+        left.area + right.area,
+    )
+
+
+def infer_visual_unread_candidates(badges: list[RedBadge], region: Region) -> list[dict]:
+    candidates = []
+    for index, badge in enumerate(sorted(badges, key=lambda item: item.cy), start=1):
+        row_height = 78
+        top = max(region.y1, round(badge.cy - row_height / 2))
+        bottom = min(region.y2, top + row_height)
+        candidates.append({
+            "visual_id": f"visible_unread_{index:02d}",
+            "bbox": [region.x1, top, region.x2, bottom],
+            "has_unread": True,
+            "unread_count": None,
+            "source": "visual_red_badge",
+            "confidence": 0.62,
+            "unread_badges": [badge.as_dict()],
+        })
+    return candidates
 
 
 def extract_candidate_cards(tokens: list[OcrToken], badges: list[RedBadge], region: Region) -> list[dict]:
@@ -308,6 +364,7 @@ def badge_text(badges: list[RedBadge], tokens: list[OcrToken]) -> int | None:
 
 def summarize(result: dict) -> dict:
     unread_cards = result["candidate_list"]["unread_cards"]
+    visual_candidates = result["candidate_list"].get("visual_unread_candidates", [])
     unread_previews = [
         {
             "name": card.get("name"),
@@ -318,10 +375,12 @@ def summarize(result: dict) -> dict:
         for card in unread_cards
     ]
     return {
-        "has_unread": bool(result["nav"]["has_unread"] or unread_cards),
+        "has_unread": bool(result["nav"]["has_unread"] or unread_cards or visual_candidates),
         "nav_unread_count": result["nav"]["unread_count"],
         "candidate_count": len(result["candidate_list"]["cards"]),
         "unread_candidate_count": len(unread_cards),
+        "visible_candidate_unread_badge_count": len(result["candidate_list"].get("visual_unread_badges", [])),
+        "visible_candidate_unread_count": len(visual_candidates),
         "unread_candidate_previews": unread_previews,
         "latest_unread_chat_messages": result["chat"]["unread_messages"],
     }
@@ -344,6 +403,13 @@ def unread_summary(result: dict) -> dict:
             "area": "candidate_list",
             "count": sum(card_counts) if card_counts else None,
             "confidence": average(card.get("confidence", 0.8) for card in unread_cards),
+        })
+    visual_candidates = result["candidate_list"].get("visual_unread_candidates", [])
+    if visual_candidates and not unread_cards:
+        sources.append({
+            "area": "candidate_list_visual",
+            "count": len(visual_candidates),
+            "confidence": average(item.get("confidence", 0.62) for item in visual_candidates),
         })
     return {
         "has_unread": bool(sources),
@@ -371,6 +437,14 @@ def important_alerts(result: dict) -> list[dict]:
             "priority": "medium",
             "confidence": 0.72,
         })
+    visual_candidates = result["candidate_list"].get("visual_unread_candidates", [])
+    if visual_candidates and not result["candidate_list"]["unread_cards"]:
+        alerts.append({
+            "type": "visual_candidate_unread",
+            "text": f"候选人列表发现 {len(visual_candidates)} 个疑似未读卡片，需要 OCR 归并姓名和内容",
+            "priority": "medium",
+            "confidence": average(item.get("confidence", 0.62) for item in visual_candidates),
+        })
     return alerts
 
 
@@ -378,6 +452,8 @@ def quality_report(tokens: list[OcrToken], result: dict) -> dict:
     warnings = []
     if not tokens:
         warnings.append("未提供 OCR 词框，仅完成视觉红点和区域检测")
+    if result["candidate_list"].get("visual_unread_badges") and not result["candidate_list"]["cards"]:
+        warnings.append("候选人列表发现红色未读区域，但缺少 OCR，无法归并为候选人卡片")
     if result["nav"]["has_unread"] and not result["candidate_list"]["unread_cards"]:
         warnings.append("未读来源可能不在当前可见候选人列表")
     avg_conf = average(token.confidence for token in tokens) if tokens else 0.0

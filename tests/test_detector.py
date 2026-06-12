@@ -30,8 +30,15 @@ class DetectorTest(unittest.TestCase):
             result = detect_screen(image_path, [])
 
         self.assertGreaterEqual(len(result["raw"]["red_badges"]), 5)
+        self.assertGreaterEqual(len(result["candidate_list"]["visual_unread_badges"]), 4)
+        self.assertEqual(
+            len(result["candidate_list"]["visual_unread_badges"]),
+            len(result["candidate_list"]["visual_unread_candidates"]),
+        )
         self.assertIsNone(result["nav"]["unread_count"])
         self.assertEqual(result["candidate_list"]["cards"], [])
+        self.assertGreaterEqual(result["summary"]["visible_candidate_unread_count"], 4)
+        self.assertTrue(result["quality"]["needs_manual_review"])
 
 
 if __name__ == "__main__":
