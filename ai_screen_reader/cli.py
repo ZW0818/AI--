@@ -50,7 +50,10 @@ def run_detect(args: argparse.Namespace) -> int:
         return 2
     payload = json.dumps(result, ensure_ascii=False, indent=2 if args.pretty else None)
     if args.output:
-        Path(args.output).write_text(payload + "\n", encoding="utf-8")
+        output_path = Path(args.output)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(payload + "\n", encoding="utf-8")
+        print(f"saved result to {output_path}")
     else:
         print(payload)
     return 0

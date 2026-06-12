@@ -107,6 +107,12 @@ c:\Users\admin\Desktop\AI测试\boss.jpg
 python -m ai_screen_reader.cli detect boss.jpg --pretty --output boss_result.json
 ```
 
+命令成功后，终端会提示：
+
+```text
+saved result to boss_result.json
+```
+
 查看结果：
 
 ```powershell
@@ -179,13 +185,86 @@ boss.ocr.json
 python -m ai_screen_reader.cli detect boss.jpg --ocr-json boss.ocr.json --pretty --output boss_result.json
 ```
 
+注意：只有当 `boss.ocr.json` 真的存在时，才能使用 `--ocr-json boss.ocr.json`。如果文件不存在，会看到：
+
+```text
+detect failed: [Errno 2] No such file or directory: 'boss.ocr.json'
+```
+
+这不是识别程序坏了，而是缺少 OCR 文件。
+
 再打开结果：
 
 ```powershell
 notepad boss_result.json
 ```
 
-## 5. 输出结果怎么看
+## 5. 最容易弄错的地方
+
+### `--output` 是写入文件，不是打印到终端
+
+这条命令会把结果保存到 `boss_result.json`：
+
+```powershell
+python -m ai_screen_reader.cli detect boss.jpg --pretty --output boss_result.json
+```
+
+它不会把完整 JSON 打印在 PowerShell 里。运行成功后会显示：
+
+```text
+saved result to boss_result.json
+```
+
+然后用下面命令打开文件：
+
+```powershell
+notepad boss_result.json
+```
+
+如果你想直接在 PowerShell 里看到 JSON，不要加 `--output`：
+
+```powershell
+python -m ai_screen_reader.cli detect boss.jpg --pretty
+```
+
+### `--ocr-json` 后面的文件必须已经存在
+
+错误示例：
+
+```powershell
+python -m ai_screen_reader.cli detect boss.jpg --ocr-json boss.ocr.json --pretty --output boss_result.json
+```
+
+如果当前目录没有 `boss.ocr.json`，这条命令一定会失败。
+
+先检查文件是否存在：
+
+```powershell
+dir boss.ocr.json
+```
+
+如果找不到文件，先不要加 `--ocr-json`：
+
+```powershell
+python -m ai_screen_reader.cli detect boss.jpg --pretty --output boss_result.json
+```
+
+### 不要把输出文件名单独写到下一行
+
+错误写法：
+
+```powershell
+python -m ai_screen_reader.cli detect boss.jpg --ocr-json boss.ocr.json --pretty
+boss_result.json
+```
+
+`boss_result.json` 单独一行不会被当成输出文件。正确写法必须带 `--output`：
+
+```powershell
+python -m ai_screen_reader.cli detect boss.jpg --ocr-json boss.ocr.json --pretty --output boss_result.json
+```
+
+## 6. 输出结果怎么看
 
 结果 JSON 里最重要的是这些字段。
 
@@ -339,7 +418,7 @@ notepad boss_result.json
 - 没有 OCR 时，这个值通常会是 `true`。
 - 提供高质量 OCR 后，这个值通常会变成 `false`。
 
-## 6. 常用命令汇总
+## 7. 常用命令汇总
 
 自检：
 
@@ -371,6 +450,12 @@ python -m ai_screen_reader.cli detect samples\demo_screen.png --ocr-json samples
 python -m ai_screen_reader.cli detect boss.jpg --pretty --output boss_result.json
 ```
 
+直接在终端查看真实截图结果：
+
+```powershell
+python -m ai_screen_reader.cli detect boss.jpg --pretty
+```
+
 识别你的真实截图，并带 OCR：
 
 ```powershell
@@ -383,7 +468,7 @@ python -m ai_screen_reader.cli detect boss.jpg --ocr-json boss.ocr.json --pretty
 python -m json.tool boss_result.json
 ```
 
-## 7. 常见问题
+## 8. 常见问题
 
 ### 为什么 README 在 PowerShell 里显示乱码？
 
@@ -392,6 +477,26 @@ python -m json.tool boss_result.json
 ### 为什么 boss_result.json 里没有候选人姓名？
 
 因为你没有提供 OCR JSON。程序只靠图片像素可以识别红点和区域，但不能稳定读出文字。
+
+### 为什么运行后 PowerShell 没显示 JSON？
+
+因为你使用了 `--output boss_result.json`。结果已经写进文件了，请用：
+
+```powershell
+notepad boss_result.json
+```
+
+如果想在终端直接显示，去掉 `--output boss_result.json`。
+
+### 为什么提示找不到 boss.ocr.json？
+
+因为这个 OCR 文件还没有生成。先用无 OCR 命令：
+
+```powershell
+python -m ai_screen_reader.cli detect boss.jpg --pretty --output boss_result.json
+```
+
+等你有了 `boss.ocr.json` 后，再运行带 OCR 的命令。
 
 ### 为什么 `unread_count` 是 `null`？
 
@@ -415,7 +520,7 @@ python -m json.tool boss_result.json
 python -m ai_screen_reader.cli detect boss.jpg --ocr-json boss.ocr.json --pretty --output boss_result.json
 ```
 
-## 8. 当前能力边界
+## 9. 当前能力边界
 
 当前版本适合做离线验收和原型验证：
 
