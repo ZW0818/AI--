@@ -1,0 +1,194 @@
+{
+  "page_type": "recruitment_chat",
+  "source": "boss.jpg",
+  "image": {
+    "width": 1280,
+    "height": 806
+  },
+  "screenshot_meta": {
+    "width": 1280,
+    "height": 806,
+    "detected_layout": "left_nav_candidate_list_chat_panel"
+  },
+  "regions": {
+    "nav": [
+      0,
+      0,
+      124,
+      806
+    ],
+    "candidate_list": [
+      124,
+      0,
+      512,
+      806
+    ],
+    "candidate_cards": [
+      124,
+      129,
+      512,
+      806
+    ],
+    "chat": [
+      512,
+      0,
+      1280,
+      806
+    ]
+  },
+  "nav": {
+    "unread_count": null,
+    "has_unread": true,
+    "unread_badges": [
+      {
+        "bbox": [
+          86,
+          194,
+          108,
+          207
+        ],
+        "area": 85
+      }
+    ]
+  },
+  "candidate_list": {
+    "cards": [],
+    "unread_cards": []
+  },
+  "chat": {
+    "messages": [],
+    "unread_messages": []
+  },
+  "raw": {
+    "red_badges": [
+      {
+        "bbox": [
+          582,
+          59,
+          595,
+          72
+        ],
+        "area": 96
+      },
+      {
+        "bbox": [
+          166,
+          173,
+          181,
+          185
+        ],
+        "area": 113
+      },
+      {
+        "bbox": [
+          86,
+          194,
+          108,
+          207
+        ],
+        "area": 85
+      },
+      {
+        "bbox": [
+          165,
+          248,
+          181,
+          264
+        ],
+        "area": 162
+      },
+      {
+        "bbox": [
+          164,
+          326,
+          181,
+          351
+        ],
+        "area": 191
+      },
+      {
+        "bbox": [
+          165,
+          352,
+          174,
+          361
+        ],
+        "area": 34
+      },
+      {
+        "bbox": [
+          163,
+          404,
+          181,
+          432
+        ],
+        "area": 219
+      },
+      {
+        "bbox": [
+          165,
+          429,
+          176,
+          440
+        ],
+        "area": 50
+      },
+      {
+        "bbox": [
+          166,
+          559,
+          181,
+          575
+        ],
+        "area": 142
+      },
+      {
+        "bbox": [
+          152,
+          637,
+          181,
+          664
+        ],
+        "area": 240
+      }
+    ],
+    "ocr_tokens": []
+  },
+  "summary": {
+    "has_unread": true,
+    "nav_unread_count": null,
+    "candidate_count": 0,
+    "unread_candidate_count": 0,
+    "unread_candidate_previews": [],
+    "latest_unread_chat_messages": []
+  },
+  "unread_summary": {
+    "has_unread": true,
+    "total_unread_estimated": null,
+    "unread_sources": [
+      {
+        "area": "left_nav",
+        "label": "消息",
+        "count": null,
+        "confidence": 0.72
+      }
+    ]
+  },
+  "important_alerts": [
+    {
+      "type": "nav_unread_without_visible_card",
+      "text": "左侧消息有未读，但当前可见候选人列表未发现未读卡片",
+      "priority": "medium",
+      "confidence": 0.72
+    }
+  ],
+  "quality": {
+    "ocr_confidence_avg": 0.0,
+    "layout_confidence": 0.9,
+    "needs_manual_review": true,
+    "warnings": [
+      "未提供 OCR 词框，仅完成视觉红点和区域检测",
+      "未读来源可能不在当前可见候选人列表"
+    ]
+  }
+}

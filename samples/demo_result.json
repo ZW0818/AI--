@@ -1,0 +1,901 @@
+{
+  "page_type": "recruitment_chat",
+  "source": "samples\\demo_screen.png",
+  "image": {
+    "width": 1280,
+    "height": 804
+  },
+  "screenshot_meta": {
+    "width": 1280,
+    "height": 804,
+    "detected_layout": "left_nav_candidate_list_chat_panel"
+  },
+  "regions": {
+    "nav": [
+      0,
+      0,
+      124,
+      804
+    ],
+    "candidate_list": [
+      124,
+      0,
+      512,
+      804
+    ],
+    "candidate_cards": [
+      124,
+      129,
+      512,
+      804
+    ],
+    "chat": [
+      512,
+      0,
+      1280,
+      804
+    ]
+  },
+  "nav": {
+    "unread_count": 204,
+    "has_unread": true,
+    "unread_badges": [
+      {
+        "bbox": [
+          84,
+          185,
+          119,
+          208
+        ],
+        "area": 551
+      }
+    ]
+  },
+  "candidate_list": {
+    "cards": [
+      {
+        "bbox": [
+          124,
+          158,
+          512,
+          228
+        ],
+        "name": "杨莹",
+        "position_or_job": "自拍馆前台日结300-500+包吃住",
+        "last_message_preview": "女生比较喜欢的那种",
+        "time": "14:38",
+        "has_unread": true,
+        "unread_count": 3,
+        "unread_badges": [
+          {
+            "bbox": [
+              168,
+              168,
+              191,
+              191
+            ],
+            "area": 390
+          }
+        ],
+        "confidence": 1.0,
+        "ocr_text": "3 自拍馆前台日结300-500+包吃住 14:38 杨莹 女生比较喜欢的那种"
+      },
+      {
+        "bbox": [
+          124,
+          240,
+          512,
+          310
+        ],
+        "name": "吴女士",
+        "position_or_job": "自拍馆前台日结300-500+包吃住",
+        "last_message_preview": "地址在哪",
+        "time": "14:11",
+        "has_unread": true,
+        "unread_count": 1,
+        "unread_badges": [
+          {
+            "bbox": [
+              168,
+              250,
+              191,
+              273
+            ],
+            "area": 402
+          }
+        ],
+        "confidence": 1.0,
+        "ocr_text": "1 自拍馆前台日结300-500+包吃住 14:11 吴女士 地址在哪"
+      },
+      {
+        "bbox": [
+          124,
+          322,
+          512,
+          392
+        ],
+        "name": "程司鑫宇",
+        "position_or_job": "自拍馆前台日结300-500+包吃住",
+        "last_message_preview": "可以的",
+        "time": "13:10",
+        "has_unread": true,
+        "unread_count": 1,
+        "unread_badges": [
+          {
+            "bbox": [
+              168,
+              332,
+              191,
+              355
+            ],
+            "area": 402
+          }
+        ],
+        "confidence": 1.0,
+        "ocr_text": "1 自拍馆前台日结300-500+包吃住 13:10 程司鑫宇 可以的"
+      },
+      {
+        "bbox": [
+          124,
+          404,
+          512,
+          474
+        ],
+        "name": "谢女士",
+        "position_or_job": "自拍馆前台日结300-500+包吃住",
+        "last_message_preview": "好的，我搜了一下，这个品牌",
+        "time": "09:18",
+        "has_unread": true,
+        "unread_count": 1,
+        "unread_badges": [
+          {
+            "bbox": [
+              168,
+              414,
+              191,
+              437
+            ],
+            "area": 402
+          }
+        ],
+        "confidence": 1.0,
+        "ocr_text": "1 自拍馆前台日结300-500+包吃住 09:18 谢女士 好的，我搜了一下，这个品牌"
+      },
+      {
+        "bbox": [
+          124,
+          490,
+          512,
+          556
+        ],
+        "name": "灵灵",
+        "position_or_job": "自拍馆前台日结300-500+包吃住",
+        "last_message_preview": "喜欢的晚笑",
+        "time": "06:47",
+        "has_unread": false,
+        "unread_count": null,
+        "unread_badges": [],
+        "confidence": 1.0,
+        "ocr_text": "自拍馆前台日结300-500+包吃住 06:47 灵灵 喜欢的晚笑"
+      }
+    ],
+    "unread_cards": [
+      {
+        "bbox": [
+          124,
+          158,
+          512,
+          228
+        ],
+        "name": "杨莹",
+        "position_or_job": "自拍馆前台日结300-500+包吃住",
+        "last_message_preview": "女生比较喜欢的那种",
+        "time": "14:38",
+        "has_unread": true,
+        "unread_count": 3,
+        "unread_badges": [
+          {
+            "bbox": [
+              168,
+              168,
+              191,
+              191
+            ],
+            "area": 390
+          }
+        ],
+        "confidence": 1.0,
+        "ocr_text": "3 自拍馆前台日结300-500+包吃住 14:38 杨莹 女生比较喜欢的那种"
+      },
+      {
+        "bbox": [
+          124,
+          240,
+          512,
+          310
+        ],
+        "name": "吴女士",
+        "position_or_job": "自拍馆前台日结300-500+包吃住",
+        "last_message_preview": "地址在哪",
+        "time": "14:11",
+        "has_unread": true,
+        "unread_count": 1,
+        "unread_badges": [
+          {
+            "bbox": [
+              168,
+              250,
+              191,
+              273
+            ],
+            "area": 402
+          }
+        ],
+        "confidence": 1.0,
+        "ocr_text": "1 自拍馆前台日结300-500+包吃住 14:11 吴女士 地址在哪"
+      },
+      {
+        "bbox": [
+          124,
+          322,
+          512,
+          392
+        ],
+        "name": "程司鑫宇",
+        "position_or_job": "自拍馆前台日结300-500+包吃住",
+        "last_message_preview": "可以的",
+        "time": "13:10",
+        "has_unread": true,
+        "unread_count": 1,
+        "unread_badges": [
+          {
+            "bbox": [
+              168,
+              332,
+              191,
+              355
+            ],
+            "area": 402
+          }
+        ],
+        "confidence": 1.0,
+        "ocr_text": "1 自拍馆前台日结300-500+包吃住 13:10 程司鑫宇 可以的"
+      },
+      {
+        "bbox": [
+          124,
+          404,
+          512,
+          474
+        ],
+        "name": "谢女士",
+        "position_or_job": "自拍馆前台日结300-500+包吃住",
+        "last_message_preview": "好的，我搜了一下，这个品牌",
+        "time": "09:18",
+        "has_unread": true,
+        "unread_count": 1,
+        "unread_badges": [
+          {
+            "bbox": [
+              168,
+              414,
+              191,
+              437
+            ],
+            "area": 402
+          }
+        ],
+        "confidence": 1.0,
+        "ocr_text": "1 自拍馆前台日结300-500+包吃住 09:18 谢女士 好的，我搜了一下，这个品牌"
+      }
+    ]
+  },
+  "chat": {
+    "messages": [
+      {
+        "bbox": [
+          906,
+          156,
+          1027,
+          164
+        ],
+        "side": "outgoing",
+        "text": "沟通职位：自拍视频台日结300-500+包吃住",
+        "confidence": 1.0
+      },
+      {
+        "bbox": [
+          604,
+          249,
+          624,
+          256
+        ],
+        "side": "incoming",
+        "text": "是网吧吗",
+        "confidence": 1.0
+      },
+      {
+        "bbox": [
+          716,
+          361,
+          836,
+          396
+        ],
+        "side": "incoming",
+        "text": "了解过自拍馆没，不了解的话，可以抖音小红书搜搜看 专门接待女孩自拍视频的我们在运营的品牌",
+        "confidence": 1.0
+      },
+      {
+        "bbox": [
+          1128,
+          443,
+          1148,
+          450
+        ],
+        "side": "outgoing",
+        "text": "自拍馆哦",
+        "confidence": 1.0
+      },
+      {
+        "bbox": [
+          1100,
+          501,
+          1135,
+          508
+        ],
+        "side": "outgoing",
+        "text": "平时喜欢自拍吗",
+        "confidence": 1.0
+      },
+      {
+        "bbox": [
+          604,
+          607,
+          619,
+          614
+        ],
+        "side": "incoming",
+        "text": "喜欢的",
+        "confidence": 1.0
+      }
+    ],
+    "unread_messages": [
+      {
+        "bbox": [
+          604,
+          607,
+          619,
+          614
+        ],
+        "side": "incoming",
+        "text": "喜欢的",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "raw": {
+    "red_badges": [
+      {
+        "bbox": [
+          168,
+          168,
+          191,
+          191
+        ],
+        "area": 390
+      },
+      {
+        "bbox": [
+          84,
+          185,
+          119,
+          208
+        ],
+        "area": 551
+      },
+      {
+        "bbox": [
+          168,
+          250,
+          191,
+          273
+        ],
+        "area": 402
+      },
+      {
+        "bbox": [
+          168,
+          332,
+          191,
+          355
+        ],
+        "area": 402
+      },
+      {
+        "bbox": [
+          168,
+          414,
+          191,
+          437
+        ],
+        "area": 402
+      }
+    ],
+    "ocr_tokens": [
+      {
+        "text": "消息",
+        "bbox": [
+          48,
+          195,
+          58,
+          202
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "204",
+        "bbox": [
+          93,
+          192,
+          111,
+          200
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "全部",
+        "bbox": [
+          144,
+          105,
+          154,
+          112
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "新招呼(142)",
+        "bbox": [
+          188,
+          103,
+          228,
+          113
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "沟通中",
+        "bbox": [
+          285,
+          105,
+          300,
+          112
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "已约面",
+        "bbox": [
+          358,
+          105,
+          373,
+          112
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "3",
+        "bbox": [
+          175,
+          172,
+          181,
+          180
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "杨莹",
+        "bbox": [
+          196,
+          177,
+          206,
+          184
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "自拍馆前台日结300-500+包吃住",
+        "bbox": [
+          238,
+          176,
+          334,
+          184
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "女生比较喜欢的那种",
+        "bbox": [
+          196,
+          203,
+          241,
+          210
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "14:38",
+        "bbox": [
+          466,
+          176,
+          492,
+          184
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "1",
+        "bbox": [
+          175,
+          254,
+          181,
+          262
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "吴女士",
+        "bbox": [
+          196,
+          259,
+          211,
+          266
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "自拍馆前台日结300-500+包吃住",
+        "bbox": [
+          238,
+          258,
+          334,
+          266
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "地址在哪",
+        "bbox": [
+          196,
+          285,
+          216,
+          292
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "14:11",
+        "bbox": [
+          466,
+          258,
+          492,
+          266
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "1",
+        "bbox": [
+          175,
+          336,
+          181,
+          344
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "程司鑫宇",
+        "bbox": [
+          196,
+          341,
+          216,
+          348
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "自拍馆前台日结300-500+包吃住",
+        "bbox": [
+          238,
+          340,
+          334,
+          348
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "可以的",
+        "bbox": [
+          196,
+          367,
+          211,
+          374
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "13:10",
+        "bbox": [
+          466,
+          340,
+          492,
+          348
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "1",
+        "bbox": [
+          175,
+          418,
+          181,
+          426
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "谢女士",
+        "bbox": [
+          196,
+          423,
+          211,
+          430
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "自拍馆前台日结300-500+包吃住",
+        "bbox": [
+          238,
+          422,
+          334,
+          430
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "好的，我搜了一下，这个品牌",
+        "bbox": [
+          196,
+          449,
+          261,
+          456
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "09:18",
+        "bbox": [
+          466,
+          422,
+          492,
+          430
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "灵灵",
+        "bbox": [
+          196,
+          505,
+          206,
+          512
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "自拍馆前台日结300-500+包吃住",
+        "bbox": [
+          238,
+          504,
+          334,
+          512
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "喜欢的晚笑",
+        "bbox": [
+          196,
+          531,
+          221,
+          538
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "06:47",
+        "bbox": [
+          466,
+          504,
+          492,
+          512
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "灵灵",
+        "bbox": [
+          534,
+          59,
+          544,
+          66
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "沟通职位：自拍视频台日结300-500+包吃住",
+        "bbox": [
+          906,
+          156,
+          1027,
+          164
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "是网吧吗",
+        "bbox": [
+          604,
+          249,
+          624,
+          256
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "了解过自拍馆没，不了解的话，可以抖音小红书搜搜看",
+        "bbox": [
+          716,
+          361,
+          836,
+          368
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "专门接待女孩自拍视频的我们在运营的品牌",
+        "bbox": [
+          716,
+          389,
+          811,
+          396
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "自拍馆哦",
+        "bbox": [
+          1128,
+          443,
+          1148,
+          450
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "平时喜欢自拍吗",
+        "bbox": [
+          1100,
+          501,
+          1135,
+          508
+        ],
+        "confidence": 1.0
+      },
+      {
+        "text": "喜欢的",
+        "bbox": [
+          604,
+          607,
+          619,
+          614
+        ],
+        "confidence": 1.0
+      }
+    ]
+  },
+  "summary": {
+    "has_unread": true,
+    "nav_unread_count": 204,
+    "candidate_count": 5,
+    "unread_candidate_count": 4,
+    "unread_candidate_previews": [
+      {
+        "name": "杨莹",
+        "unread_count": 3,
+        "content": "女生比较喜欢的那种",
+        "time": "14:38"
+      },
+      {
+        "name": "吴女士",
+        "unread_count": 1,
+        "content": "地址在哪",
+        "time": "14:11"
+      },
+      {
+        "name": "程司鑫宇",
+        "unread_count": 1,
+        "content": "可以的",
+        "time": "13:10"
+      },
+      {
+        "name": "谢女士",
+        "unread_count": 1,
+        "content": "好的，我搜了一下，这个品牌",
+        "time": "09:18"
+      }
+    ],
+    "latest_unread_chat_messages": [
+      {
+        "bbox": [
+          604,
+          607,
+          619,
+          614
+        ],
+        "side": "incoming",
+        "text": "喜欢的",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "unread_summary": {
+    "has_unread": true,
+    "total_unread_estimated": 204,
+    "unread_sources": [
+      {
+        "area": "left_nav",
+        "label": "消息",
+        "count": 204,
+        "confidence": 0.9
+      },
+      {
+        "area": "candidate_list",
+        "count": 6,
+        "confidence": 1.0
+      }
+    ]
+  },
+  "important_alerts": [
+    {
+      "type": "unread_candidate_message",
+      "text": "杨莹有 3 条消息",
+      "priority": "high",
+      "confidence": 1.0
+    },
+    {
+      "type": "unread_candidate_message",
+      "text": "吴女士有 1 条消息",
+      "priority": "high",
+      "confidence": 1.0
+    },
+    {
+      "type": "unread_candidate_message",
+      "text": "程司鑫宇有 1 条消息",
+      "priority": "high",
+      "confidence": 1.0
+    },
+    {
+      "type": "unread_candidate_message",
+      "text": "谢女士有 1 条消息",
+      "priority": "high",
+      "confidence": 1.0
+    }
+  ],
+  "quality": {
+    "ocr_confidence_avg": 1.0,
+    "layout_confidence": 0.9,
+    "needs_manual_review": false,
+    "warnings": []
+  }
+}
